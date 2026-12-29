@@ -39,6 +39,10 @@ const httpRequestDuration = new promClient.Histogram({
   registers: [register]
 });
 
+// Label values must come from a fixed set: a client chooses the path and the method, and each new
+// value is a new time series that Prometheus keeps in memory.
+const METHODS = new Set(['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']);
+
 // Middleware
 app.use(express.json());
 
@@ -48,8 +52,11 @@ app.use((req, res, next) => {
 
   res.on('finish', () => {
     const duration = (Date.now() - start) / 1000;
-    httpRequestCounter.labels(req.method, req.route?.path || req.path, res.statusCode).inc();
-    httpRequestDuration.labels(req.method, req.route?.path || req.path, res.statusCode).observe(duration);
+    // Express sets req.route only when a declared route matched.
+    const route = req.route?.path || 'unmatched';
+    const method = METHODS.has(req.method) ? req.method : 'OTHER';
+    httpRequestCounter.labels(method, route, res.statusCode).inc();
+    httpRequestDuration.labels(method, route, res.statusCode).observe(duration);
   });
 
   next();

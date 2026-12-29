@@ -60,7 +60,7 @@ describe("API Endpoints", () => {
       const miss = await request(app).get("/no-such-route");
       expect(miss.statusCode).toBe(404);
       const metrics = await request(app).get("/metrics");
-      expect(metrics.text).toContain('route="/no-such-route"');
+      expect(metrics.text).toContain('route="unmatched"');
     });
   });
 });
@@ -83,5 +83,17 @@ describe("configuration", () => {
       const isolated = require("../../src/index");
       expect(typeof isolated).toBe("function");
     });
+  });
+});
+
+describe("metric labels", () => {
+  it("do not grow with what clients send", async () => {
+    await request(app).get("/no-such-page-1");
+    await request(app).purge("/");
+    const res = await request(app).get("/metrics");
+    expect(res.text).not.toContain("no-such-page");
+    expect(res.text).not.toContain('method="PURGE"');
+    expect(res.text).toContain('route="unmatched"');
+    expect(res.text).toContain('method="OTHER"');
   });
 });
