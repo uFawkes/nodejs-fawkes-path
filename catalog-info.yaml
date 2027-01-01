@@ -28,6 +28,33 @@ metadata:
     backstage.io/kubernetes-id: nodejs-fawkes-path
     backstage.io/techdocs-ref: dir:.
     fawkes.io/golden-path: nodejs-fawkes-path
+  # Shown by category on the service's portal page; add your dashboards and on-call here.
+  # The types are listed in Fawkes's docs/how-to/register-an-existing-repo.md.
+  links:
+    - url: https://github.com/uFawkes/nodejs-fawkes-path
+      title: Source
+      icon: github
+      type: source-control
+    - url: https://github.com/uFawkes/nodejs-fawkes-path/issues
+      title: Issues
+      icon: dashboard
+      type: planning
+    - url: https://github.com/uFawkes/nodejs-fawkes-path/actions
+      title: Checks
+      icon: build
+      type: ci
+    - url: https://github.com/uFawkes/nodejs-fawkes-path/deployments
+      title: Deployments
+      icon: cloud
+      type: cd
+    - url: https://github.com/uFawkes/nodejs-fawkes-path-gitops
+      title: GitOps repo
+      icon: github
+      type: cd
+    - url: https://github.com/uFawkes/nodejs-fawkes-path/security
+      title: Security
+      icon: catalog
+      type: code-quality
   tags:
     - nodejs
     - express
